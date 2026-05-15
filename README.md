@@ -1,6 +1,6 @@
-# Moringa Graduation List Generator
+# KingMega Graduation List Generator
 
-A specialized, client-side web application designed to automatically format and generate printable graduation lists matching the official Moringa School booklet design.
+A specialized, client-side web application designed to automatically format and generate printable graduation lists matching the official KingMega School booklet design.
 
 ## Features
 

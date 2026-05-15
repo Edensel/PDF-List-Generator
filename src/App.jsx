@@ -10,9 +10,9 @@ import { Printer } from 'lucide-react';
 export default function App() {
   const [rawData, setRawData] = useState([]);
   const [config, setConfig] = useState({
-    schoolName: 'MORINGA SCHOOL',
+    schoolName: 'KINGMEGA SCHOOL',
     eventTitle: 'FINAL GRADUATION LIST',
-    dateSubtitle: 'NOVEMBER, 14TH 2025 GRADUATION CEREMONY',
+    dateSubtitle: 'July, 29TH 2026 GRADUATION CEREMONY',
     logoUrl: null,
     namesPerPage: 48,
     columns: 3,
