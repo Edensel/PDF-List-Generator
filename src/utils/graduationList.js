@@ -3,11 +3,13 @@ export const GRADUATION_COURSE_ORDER = [
   'Data Science',
   'Data Analytics with Power BI & Excel',
   'Data Visualization with Python',
+  'Business Intelligence',
   'Cybersecurity Prep',
   'Cybersecurity BootCamp',
-  'AI Agents and Workflow Automation - Essentials',
+  'AI Agents and Workflow Automation',
+  'Applied AI Engineering',
   'AWS DevOps Engineering',
-  'DevOps Engineering',
+  'Intro to DevOps Engineering',
   'Product Design',
 ];
 
@@ -30,6 +32,7 @@ const COURSE_MATCHERS = [
     prefixes: ['DVF-'],
     names: ['Data Visualization with Python'],
   },
+  { courseName: 'Business Intelligence', prefixes: ['BINT'], names: ['Business Intelligence'] },
   // CSFB also starts with CSF, so BootCamp must be checked before Prep.
   {
     courseName: 'Cybersecurity BootCamp',
@@ -38,12 +41,17 @@ const COURSE_MATCHERS = [
   },
   { courseName: 'Cybersecurity Prep', prefixes: ['CSF-'], names: ['Cybersecurity Prep'] },
   {
-    courseName: 'AI Agents and Workflow Automation - Essentials',
+    courseName: 'AI Agents and Workflow Automation',
     prefixes: ['AIWAE'],
-    names: ['AI Agents and Workflow Automation - Essentials'],
+    names: ['AI Agents and Workflow Automation', 'AI Agents and Workflow Automation - Essentials'],
   },
+  { courseName: 'Applied AI Engineering', prefixes: ['AAE'], names: ['Applied AI Engineering'] },
   { courseName: 'AWS DevOps Engineering', prefixes: ['DAWSB'], names: ['AWS DevOps Engineering'] },
-  { courseName: 'DevOps Engineering', prefixes: ['DEVOPSB2C013'], names: ['DevOps Engineering'] },
+  {
+    courseName: 'Intro to DevOps Engineering',
+    prefixes: ['DEVOPSB2C'],
+    names: ['Intro to DevOps Engineering', 'DevOps Engineering'],
+  },
   { courseName: 'Product Design', prefixes: ['PDF'], names: ['Product Design'] },
 ];
 

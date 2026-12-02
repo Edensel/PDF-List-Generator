@@ -208,16 +208,16 @@ export default function App() {
           />
         </div>
 
-        <div className="flex-1 flex flex-col gap-4 overflow-hidden">
+        <div className="flex-1 flex flex-col gap-4 overflow-y-auto hide-scrollbar pb-6">
           <div className="grid grid-cols-3 gap-4 flex-shrink-0">
             <SummaryTile label="Course sections" value={sections.length} />
             <SummaryTile label="Names included" value={totalNames} />
             <SummaryTile label="PDF pages" value={pages.length} />
           </div>
 
-          <div className="flex-1 flex flex-col rounded-xl overflow-hidden bg-[#1A1A2E] text-white shadow-sm">
+          <div className="flex-shrink-0 flex flex-col rounded-xl overflow-hidden bg-[#1A1A2E] text-white shadow-sm">
             <div className="px-4 py-3 font-semibold border-b border-white/10">Full PDF Preview</div>
-            <div className="flex-1 p-4 relative">
+            <div className="p-4 relative">
               {previewPdfUrl ? (
                 <>
                   {isPreviewing && (
@@ -227,12 +227,15 @@ export default function App() {
                   )}
                   <iframe
                     title="Graduation list PDF preview"
-                    src={previewPdfUrl}
-                    className="h-full w-full rounded-md border border-white/20 bg-white"
+                    // Fit page width and hide the thumbnail pane so one full A4 page fills the frame.
+                    src={`${previewPdfUrl}#view=FitH&navpanes=0`}
+                    // A4 is 210 x 297; the extra height leaves room for the viewer's toolbar.
+                    style={{ aspectRatio: '210 / 315', minHeight: '700px' }}
+                    className="w-full rounded-md border border-white/20 bg-white"
                   />
                 </>
               ) : (
-                <div className="h-full flex flex-col items-center justify-center rounded-md border border-dashed border-white/25 px-6 text-center">
+                <div className="min-h-[700px] flex flex-col items-center justify-center rounded-md border border-dashed border-white/25 px-6 text-center">
                   <div className="mb-4 flex h-20 w-36 items-center justify-center rounded bg-white p-3">
                     {logo ? (
                       <img src={logo.dataUrl} alt="Uploaded logo preview" className="max-h-full max-w-full object-contain" />
