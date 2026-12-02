@@ -6,11 +6,13 @@ import * as XLSX from 'xlsx';
  */
 const normalizeHeaders = (data) => {
   return data.map(row => {
-    const normalized = { full_name: '', university_email: '', course_name: '' };
+    const normalized = { full_name: '', university_email: '', course_name: '', cohort: '' };
     for (const key in row) {
       const lowerKey = key.toLowerCase().trim().replace(/[^a-z0-9]/g, '');
       if (lowerKey.includes('course') || lowerKey.includes('program')) {
         normalized.course_name = row[key];
+      } else if (lowerKey.includes('cohort')) {
+        normalized.cohort = row[key];
       } else if (lowerKey.includes('email')) {
         normalized.university_email = row[key];
       } else if (lowerKey.includes('name') || lowerKey === 'fullname') {
@@ -18,7 +20,7 @@ const normalizeHeaders = (data) => {
       }
     }
     return normalized;
-  }).filter(row => row.full_name || row.course_name); // basic filter
+  }).filter(row => row.full_name || row.course_name || row.cohort); // basic filter
 };
 
 export const parseSpreadsheet = (file) => {
